@@ -1,3 +1,6 @@
+> **Historical notes.** These describe version 1. The code was rebuilt in version 2, so the files and settings below no longer exist.
+> For the current version see [how-it-works.md](how-it-works.md).
+
 # RestorAI Build & Debug Process
 
 ## Initial State

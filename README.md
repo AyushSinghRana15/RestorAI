@@ -1,74 +1,76 @@
-# RestorAI – AI-Powered Image Restoration & Enhancement Framework
+# RestorAI
 
-RestorAI is a deep learning-based web application designed to restore and enhance old, damaged, and low-quality photographs. The platform combines multiple state-of-the-art computer vision models to repair scratches, recover missing details, restore facial features, colorize black-and-white images, and upscale image resolution.
+Repair cracked photos, bring back faded colour, and change any colour afterwards.
 
-## Features
+![A cracked, faded photo of a cat](frontend/public/samples/cat-damaged.jpg)
+![The same photo after RestorAI](frontend/public/samples/cat-restored.jpg)
 
-- 🖼️ Old photo restoration
-- 👤 Face enhancement with identity preservation
-- 🎨 Black-and-white image colorization
-- 🔧 Scratch and damage removal
-- 🚀 AI-powered super-resolution upscaling
-- 📊 Before/After comparison interface
-- ☁️ Cloud-based deployment and processing
+*Cracks and fading were added to this photo for the demo. The second picture is RestorAI's real output.*
 
-## Tech Stack
+## What it does
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** FastAPI, Python
-- **AI Models:** GFPGAN, Real-ESRGAN, LaMa, DeOldify
-- **Deployment:** Vercel, Hugging Face Spaces
-- **Storage:** Cloudinary
+1. **Finds and repairs cracks.** You can correct the marks with a brush first.
+2. **Restores colour** from the faded shades still in the photo. AI fills in what is missing.
+3. **Lets you edit colours.** Click a shirt or a wall and pick a new colour.
+4. **Shows admins what is happening:** jobs, errors, speed, AI models and machine health.
 
-## Getting Started
+It can also sharpen faces and double the photo's size.
 
-### Prerequisites
+## Quick start
 
-- Python 3.11+
-- Node.js 18+
+You need **Python 3.12**, **Node.js 20 or newer**, and about 3 GB of free disk space.
 
-### Backend Setup (Virtual Environment)
+**1. Install the backend and download the AI models (about 950 MB)**
 
 ```bash
-# Create and activate virtual environment (if not already done)
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
+python3.12 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
+python scripts/download_models.py
+```
 
-# Run the backend
+On Windows, use `venv\Scripts\activate` instead of the second line.
+
+**2. Start the backend**
+
+```bash
 python -m backend.run
 ```
 
-The API will be available at `http://localhost:8000`.
-
-### Frontend Setup
+**3. In a second terminal, start the website**
 
 ```bash
-# Navigate to frontend directory
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start dev server
 npm run dev
 ```
 
-The frontend will be available at `http://localhost:5173`.
+Open <http://localhost:3000>. No photo handy? Choose **Try our sample**.
 
-### Build for Production
+## Admin dashboard
+
+Open <http://localhost:3000/admin>. To see your admin token:
 
 ```bash
-# Backend
-# (ensure venv is activated)
-python -m backend.run
-
-# Frontend
-cd frontend && npm run build
+cat backend/data/admin_token
 ```
 
-## Objective
+## Documentation
 
-To provide an accessible AI-powered solution for restoring and preserving old photographs, enabling users to recover valuable memories with minimal manual intervention.
+| Guide | Read it to |
+|---|---|
+| [User guide](docs/user-guide.md) | Restore and recolour a photo |
+| [Admin guide](docs/admin-guide.md) | Monitor RestorAI and fix problems |
+| [How it works](docs/how-it-works.md) | Understand or change the code |
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+## Licence
+
+RestorAI's code is under the licence in [LICENSE](LICENSE). The AI models have their own licences: see
+[How it works](docs/how-it-works.md#ai-models) before using RestorAI commercially.

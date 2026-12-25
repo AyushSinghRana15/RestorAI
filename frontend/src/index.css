@@ -1,3 +1,25 @@
+@import '@fontsource-variable/nunito';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-page font-sans text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  input[type='range'], input[type='checkbox'], input[type='radio'] { accent-color: #0f766e; }
+  input[type='checkbox'], input[type='radio'] { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-2 text-sm font-bold text-ink transition hover:border-[#dcc6ae] hover:bg-[#fffaf3] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-accent bg-accent text-white shadow-soft hover:border-accent-dark hover:bg-accent-dark; }
+  .btn-on { @apply border-accent bg-accent-soft text-accent-dark hover:border-accent hover:bg-accent-soft; }
+  .card { @apply rounded-3xl border border-line bg-white shadow-soft; }
+  .field { @apply rounded-full border border-line bg-white px-4 py-2 text-sm; }
+  .badge { @apply grid shrink-0 place-items-center rounded-2xl; }
+  .print { @apply rounded-2xl bg-white p-3 shadow-print; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
