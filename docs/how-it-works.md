@@ -24,22 +24,24 @@ One worker is deliberate: each AI model uses a lot of memory, and running two ph
 | `backend/api/routes.py`, `admin.py` | Public and admin API |
 | `frontend/src/pages/` | Website pages: Home, How it works, About, Help, Privacy, and the restore and admin pages |
 | `frontend/src/components/Site.jsx` | Shared page frame, footer and headings |
+| `frontend/public/photos/` | Public-domain vintage photos on the home page. Sources are listed in `Timeline.jsx` |
 | `frontend/src/studio/` | Crack, restore and colour screens |
 | `frontend/src/lib/colour.js` | Colour editor maths |
 | `frontend/src/admin/` | Admin screens and charts |
 
 ## The steps
 
-**Finding cracks.** No AI. A crack is thin, long, very different from its surroundings, and either as pale as bare
-paper or nearly black. Each rule removes a kind of false alarm, but lines such as wires can still pass, which is why
-people check the result.
+**Finding cracks.** Microsoft's scratch detector, trained on real old photos, looks at the photo at two sizes: one for
+hairlines, one for wide cracks. It only learned pale scratches, so it also looks at a negative, where dark cracks turn
+pale. Whiskers, wires and lattice towers can still fool it, which is why people check the result.
 
 **Filling cracks.** LaMa redraws the marked areas plus a thin margin. The margin matters: scanning and JPEG leave a
 faint halo beside each crack, and without the margin LaMa turns that halo into a dark line.
 
 **Restoring colour.**
 
-1. Measure how much real colour is left. Sepia is a single tint that follows brightness, so it counts as none.
+1. Measure how much real colour is left. Sepia is a single tint that follows brightness, so it counts as none. So do
+   tintypes, which are dark all over with a brown varnish.
 2. Undo fading by stretching red, green and blue back to their full range. This removes the yellow cast.
 3. Strengthen the surviving colours, and give them to the SIGGRAPH17 network as hints.
 4. Use the network's colours mostly where none survived. Brightness always comes from the photo.
@@ -51,12 +53,13 @@ restored colour.
 can change colour while its shadows stay. Download applies the same edits at full size.
 
 If a model is missing, repair and colour fall back to simpler methods, faces and enlarging are skipped, and the
-person is told.
+person is told. Crack finding falls back to simple rules that make more mistakes; this shows in the admin Logs.
 
 ## AI models
 
 | Model | Job | Project licence |
 |---|---|---|
+| [Scratch detector](https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life) | Find cracks | MIT |
 | [LaMa](https://github.com/advimman/lama) | Fill cracks | Apache 2.0 |
 | [SIGGRAPH17](https://github.com/richzhang/colorization) | Restore colour | BSD 2-Clause |
 | [GFPGAN](https://github.com/TencentARC/GFPGAN) | Sharpen faces | Apache 2.0, with parts under other terms |

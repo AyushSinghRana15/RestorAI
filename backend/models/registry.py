@@ -32,6 +32,17 @@ def _load_lama():
     return torch.jit.load(str(BY_KEY["lama"].path), map_location=device).eval(), device
 
 
+def _load_cracks():
+    from backend.models.scratch_unet import ScratchUNet
+
+    # Runs on the processor so that finding cracks never collides with a restoration on the graphics chip.
+    device = DEVICE if DEVICE == "cuda" else "cpu"
+    net = ScratchUNet()
+    saved = torch.load(BY_KEY["cracks"].path, map_location="cpu", weights_only=True)["model_state"]
+    net.load_state_dict({name.removeprefix("module."): value for name, value in saved.items()})
+    return net.eval().to(device), device
+
+
 def _load_colour():
     from backend.models.siggraph17 import Siggraph17
 
@@ -55,6 +66,7 @@ def _load_faces():
 
 
 _LOADERS = {
+    "cracks": (_load_cracks, ["cracks"]),
     "lama": (_load_lama, ["lama"]),
     "colour": (_load_colour, ["colour"]),
     "gfpgan": (lambda: _load_spandrel("gfpgan"), ["gfpgan"]),

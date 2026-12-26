@@ -2,7 +2,7 @@ import Site, { Invite, PageTitle } from '../components/Site'
 
 const stages = [
   { image: 'cat-damaged', title: 'Start with your photo', text: 'Use a scan, or take a picture of the print in even light. The clearer the photo, the more there is to work with.', tip: 'Avoid flash. It leaves a bright spot that hides detail.' },
-  { image: 'cat-marked', title: 'Check the cracks', text: 'RestorAI marks lines that look like damage. You decide what stays: paint over a crack it missed, or erase a mark on a wire, a badge or some writing.', tip: 'Everything in red is redrawn, so this is the step worth a minute of your time.' },
+  { image: 'cat-marked', title: 'Check the cracks', text: 'RestorAI marks lines that look like damage. You decide what stays: paint over a crack it missed, or erase a mark on a whisker, a wire or a thin pole.', tip: 'Everything in red is redrawn, so this is the step worth a minute of your time.' },
   { image: 'cat-repaired', title: 'Fill them in', text: 'AI looks at what surrounds each crack and paints a matching patch. The rest of the photo is left exactly as it was.', tip: 'Small cracks repair best. Large missing pieces are filled with a believable guess.' },
   { image: 'cat-restored', title: 'Revive the colour', text: 'The yellow tint goes first, then the faded shades are strengthened. AI adds colour mostly where none survived.', tip: 'Black and white photos hold no record of colour, so every colour added is a guess.' },
 ]

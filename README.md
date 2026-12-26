@@ -18,9 +18,9 @@ It can also sharpen faces and double the photo's size.
 
 ## Quick start
 
-You need **Python 3.12**, **Node.js 20 or newer**, and about 3 GB of free disk space.
+You need **Python 3.12**, **Node.js 20 or newer**, and about 3.5 GB of free disk space.
 
-**1. Install the backend and download the AI models (about 950 MB)**
+**1. Install the backend and download the AI models (about 1.4 GB)**
 
 ```bash
 python3.12 -m venv venv

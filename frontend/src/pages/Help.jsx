@@ -8,7 +8,7 @@ const groups = [
     ['Will my original photo change?', 'No. RestorAI works on a copy, and the file on your device is never touched.'],
   ]],
   ['Better results', [
-    ['Something was repaired that wasn’t damaged', 'Go back to Cracks, erase the red marks from that spot, and restore again. Writing, badges, wires and jewellery are the usual culprits.'],
+    ['Something was repaired that wasn’t damaged', 'Go back to Cracks, erase the red marks from that spot, and restore again. Whiskers, wires and thin poles are the usual culprits.'],
     ['I can still see a line where a crack was', 'Go back to Cracks and paint a little wider than the crack, then restore again.'],
     ['The colours look wrong', 'Try “Only existing colour” to avoid AI guesses, or lower the colour strength. You can then fix single areas in the Colours step.'],
     ['A face doesn’t look like the person', 'Turn off “Sharpen faces” and restore again. That option redraws detail, which can change a face slightly.'],

@@ -53,6 +53,7 @@ This version is made for one computer or a trusted network. First:
 | Problem | Fix |
 |---|---|
 | "The RestorAI server is not responding" | Start the backend: `python -m backend.run` |
+| Many wrong crack marks, or "Used the basic crack finder" in Logs | The scratch detector file is missing: run the download script |
 | "Used the basic crack filler instead of LaMa" | The LaMa file is missing: run the download script |
 | Port 8000 or 3000 is in use | Stop the other program. If you change the backend port, also change it in `frontend/vite.config.js` |
 | Dark lines where cracks were | Paint a little wider than the crack and restore again |

@@ -1,9 +1,14 @@
+import json
+from pathlib import Path
+
 import cv2
 import numpy as np
 import pytest
 
 from backend.models import registry
 from backend.pipelines import colour, cracks
+
+PHOTOS = Path(__file__).parent.parent / "frontend/public/photos"
 
 
 def scene(h=360, w=480):
@@ -29,6 +34,16 @@ def crack(img):
     return out, mask
 
 
+def tintype(img):
+    """Dark brown plate: deep blacks, no whites, and a varnish stain that varies across it."""
+    grey = np.repeat(img.mean(axis=2, keepdims=True), 3, axis=2) * 0.36 + 28
+    stain = np.linspace(-1, 1, img.shape[1])[None, :, None] ** 2 * (4, 2, -9)
+    return np.clip(grey * (1.02, 1, 0.82) + stain, 0, 255).astype(np.uint8)
+
+
+needs_cracks = pytest.mark.skipif(not registry.BY_KEY["cracks"].present, reason="models not downloaded")
+
+
 @pytest.fixture
 def no_models(monkeypatch):
     def unavailable(key):
@@ -36,11 +51,34 @@ def no_models(monkeypatch):
     monkeypatch.setattr(registry, "get", unavailable)
 
 
-def test_detect_finds_the_crack_and_little_else():
+@needs_cracks
+@pytest.mark.parametrize("negative", [False, True], ids=["pale", "dark"])
+def test_detect_finds_the_crack_and_little_else(negative):
+    damaged, truth = crack(fade(scene()))
+    found = cracks.detect(255 - damaged if negative else damaged) > 0
+    assert (found & (truth > 0)).sum() / (truth > 0).sum() > 0.9
+    assert found.mean() < 0.06
+
+
+@needs_cracks
+def test_higher_sensitivity_marks_more():
+    damaged, _ = crack(fade(scene()))
+    areas = [(cracks.detect(damaged, s) > 0).mean() for s in (0, 40, 100)]
+    assert areas == sorted(areas) and areas[0] < areas[2]
+
+
+@needs_cracks
+@pytest.mark.parametrize("name", ["picnic-1974", "couple-1940", "family-1940", "portrait-1895"])
+def test_real_old_photos_are_left_alone(name):
+    """These have no cracks. The first version marked collars, leaves and faces in photos like them."""
+    photo = cv2.cvtColor(cv2.imread(str(PHOTOS / f"{name}.jpg")), cv2.COLOR_BGR2RGB)
+    assert (cracks.detect(photo) > 0).mean() < 0.01
+
+
+def test_basic_crack_finder_takes_over_without_the_model(no_models):
     damaged, truth = crack(fade(scene()))
     found = cracks.detect(damaged) > 0
     assert (found & (truth > 0)).sum() / (truth > 0).sum() > 0.9
-    assert found.mean() < 0.06
 
 
 def test_detect_leaves_a_clean_photo_alone():
@@ -67,6 +105,21 @@ def test_surviving_colour_tells_faded_from_sepia():
     assert colour.surviving_colour(grey.astype(np.uint8)) < 0.9
     assert colour.surviving_colour(sepia) < 0.9
     assert colour.surviving_colour(fade(scene())) > 0.9
+
+
+def test_tintype_counts_as_black_and_white():
+    plate = tintype(scene())
+    assert colour.surviving_colour(plate) > 0.9    # the stain alone looks like faint colour
+    info = colour.restore(plate, "faithful")[2]
+    assert info["black_and_white"] and json.dumps(info)    # the job record is stored as JSON
+    assert not colour.restore(fade(scene()), "faithful")[2]["black_and_white"]
+
+
+def test_real_tintype_and_faded_photo_are_told_apart():
+    read = lambda n: cv2.cvtColor(cv2.imread(str(PHOTOS / n)), cv2.COLOR_BGR2RGB)  # noqa: E731
+    assert colour.restore(read("portrait-1895.jpg"), "faithful")[2]["black_and_white"]
+    assert not colour.restore(read("picnic-1974.jpg"), "faithful")[2]["black_and_white"]
+    assert not colour.restore(read("../samples/cat-damaged.jpg"), "faithful")[2]["black_and_white"]
 
 
 def test_faithful_colour_moves_towards_the_original():

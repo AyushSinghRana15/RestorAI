@@ -12,6 +12,7 @@ class ModelFile:
     filename: str
     size: int
     url: str
+    member: str = ""   # set when the file sits inside a large zip; only that part is downloaded
 
     @property
     def path(self):
@@ -24,6 +25,9 @@ class ModelFile:
 
 _GH = "https://github.com"
 CATALOG = [
+    ModelFile("cracks", "Scratch detector", "Finds cracks", "scratch-detector.pt", 451663663,
+              f"{_GH}/microsoft/Bringing-Old-Photos-Back-to-Life/releases/download/v1.0/global_checkpoints.zip",
+              member="checkpoints/detection/FT_Epoch_latest.pt"),
     ModelFile("lama", "LaMa", "Fills in cracks", "big-lama.pt", 205803670,
               f"{_GH}/enesmsahin/simple-lama-inpainting/releases/download/v0.1.0/big-lama.pt"),
     ModelFile("colour", "SIGGRAPH17", "Restores colour from faded shades", "siggraph17-df00044c.pth", 136787426,

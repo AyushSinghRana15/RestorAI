@@ -27,6 +27,16 @@ def surviving_colour(rgb: np.ndarray) -> float:
     return float(np.sqrt(((lab[:, 1:] - fit @ coef) ** 2).sum(1).mean()))
 
 
+def is_monochrome(rgb: np.ndarray, left: float) -> bool:
+    """True if the photo never had colour, or has none left worth keeping."""
+    if left < 0.9:
+        return True
+    # A tintype's uneven brown varnish can pass for faint colour. The plate is dark all over: no
+    # bright whites, but blacks still deep. A faded colour print is the reverse, with pale blacks.
+    black, white = np.percentile(rgb.mean(axis=2), (1, 95))
+    return bool(left < 2.6 and black < 60 and white < 150)
+
+
 def unfade(rgb: np.ndarray, strength: float) -> np.ndarray:
     """Undo fading. Aged paper lifts the blacks, dulls the whites and tints both.
 
@@ -79,7 +89,7 @@ def restore(rgb: np.ndarray, mode: str = "auto", strength: float = 0.8,
 
     `repaired` is the crack mask, when cracks were filled in before this step."""
     left = surviving_colour(rgb)
-    mono = left < 0.9
+    mono = is_monochrome(rgb, left)
     base = unfade(rgb, strength)
     lab = to_lab(base)
     info = {"surviving_colour": round(left, 1), "black_and_white": mono}

@@ -32,9 +32,19 @@ export function Footer() {
   )
 }
 
-/** Shared frame for every public page. */
-export default function Site({ children }) {
-  return <div className="flex min-h-screen flex-col overflow-x-clip"><Navbar /><main className="flex-1">{children}</main><Footer /></div>
+/** Shared frame for every public page. `top` colours the strip behind the menu. */
+export default function Site({ children, top = '' }) {
+  return <div className="flex min-h-screen flex-col overflow-x-clip"><div className={top}><Navbar /></div><main className="flex-1">{children}</main><Footer /></div>
+}
+
+/** Decorative top edge for a coloured section. Give it the section's colour as a text colour. */
+export function Edge({ shape = 'wave', className }) {
+  if (shape === 'scallop') return <div aria-hidden="true" className={`scallop absolute inset-x-0 bottom-full -mb-px ${className}`} />
+  return (
+    <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className={`absolute inset-x-0 bottom-full -mb-px h-10 w-full sm:h-20 ${className}`}>
+      <path fill="currentColor" d="M0 44C240 4 420 0 720 34s500 44 720 6v41H0z" />
+    </svg>
+  )
 }
 
 export function PageTitle({ title, children }) {
@@ -48,13 +58,10 @@ export function PageTitle({ title, children }) {
 
 export function Invite({ title, action = 'Restore a photo', to = '/dashboard' }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-      <div className="relative overflow-hidden rounded-[2rem] bg-coral-soft px-6 py-14 text-center">
-        <span className="absolute -left-12 -top-16 h-44 w-44 rounded-full bg-coral/25" aria-hidden="true" />
-        <span className="absolute -bottom-20 -right-8 h-56 w-56 rounded-full bg-sun/30" aria-hidden="true" />
-        <h2 className="relative text-3xl font-extrabold tracking-tight">{title}</h2>
-        <Link to={to} className="btn btn-primary relative mt-7 px-7 py-3.5 text-base">{action} <ArrowRight size={18} aria-hidden="true" /></Link>
-      </div>
+    <section className="relative mt-16 bg-coral px-4 py-20 text-center">
+      <Edge shape="scallop" className="text-coral" />
+      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
+      <Link to={to} className="btn btn-primary mt-8 border-accent-dark bg-accent-dark px-8 py-4 text-base">{action} <ArrowRight size={18} aria-hidden="true" /></Link>
     </section>
   )
 }

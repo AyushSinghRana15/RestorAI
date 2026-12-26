@@ -1,15 +1,48 @@
 """Find cracks and scratches, then fill them in."""
+import logging
+
 import cv2
 import numpy as np
 import torch
 
 from backend.models import registry
 
+log = logging.getLogger("restorai.cracks")
+
 REPAIR_SIDE = 1280   # LaMa runs at up to this size; only damaged pixels are pasted back
 
 
+def _scratch_score(gray: np.ndarray, short_side: int) -> np.ndarray:
+    """How much each pixel looks like a pale scratch, 0 to 1."""
+    model, device = registry.get("cracks")
+    h, w = gray.shape
+    scale = short_side / min(h, w)
+    size = tuple(max(32, round(v * scale / 16) * 16) for v in (w, h))
+    small = cv2.resize(gray, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+    x = torch.from_numpy(small).float()[None, None].to(device) / 127.5 - 1
+    with torch.inference_mode():
+        score = torch.sigmoid(model(x))[0, 0].cpu().numpy()
+    return cv2.resize(score, (w, h), interpolation=cv2.INTER_LINEAR)
+
+
 def detect(rgb: np.ndarray, sensitivity: int = 40) -> np.ndarray:
-    """Return a 0/255 mask of likely damage. Higher sensitivity marks more.
+    """Return a 0/255 mask of likely damage. Higher sensitivity marks more."""
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    limit = float(np.interp(sensitivity, (0, 40, 100), (0.95, 0.6, 0.15)))
+    try:
+        # The larger view finds hairlines, the smaller one finds wide cracks.
+        pale = np.maximum(_scratch_score(gray, 256), _scratch_score(gray, 144))
+        # The network only learned pale scratches. In a negative, dark cracks turn pale. This view
+        # makes more mistakes, so it has to be surer.
+        dark = _scratch_score(255 - gray, 144)
+    except registry.ModelUnavailable as exc:
+        log.warning("Used the basic crack finder. %s", exc)
+        return detect_with_rules(rgb, sensitivity)
+    return ((pale > limit) | (dark > limit + (1 - limit) * 0.625)).astype(np.uint8) * 255
+
+
+def detect_with_rules(rgb: np.ndarray, sensitivity: int = 40) -> np.ndarray:
+    """Backup for when the crack model is missing. It makes many more mistakes.
 
     Cracks are thin lines that differ sharply from what is around them, are long for
     their width, sit in otherwise smooth areas, and show bare paper (pale and colourless) or

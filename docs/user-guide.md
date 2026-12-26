@@ -10,7 +10,7 @@ light and avoid reflections. Photos longer than 2,400 pixels are scaled down to 
 Red marks show what will be repaired.
 
 - **Paint** over cracks that were missed.
-- **Erase** marks on things that are not damage. Badges, writing, wires and jewellery are common mistakes.
+- **Erase** marks on things that are not damage. Whiskers, wires and thin poles are common mistakes.
 - **Crack sensitivity** and **Find cracks again** mark more or less. This replaces marks you painted.
 - **Clear all** if the photo has no cracks.
 

@@ -36,7 +36,7 @@ export default function About() {
       </div></section>
       <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
         <h2 className="text-3xl font-extrabold tracking-tight">Open for everyone to see</h2>
-        <p className="mt-4 text-lg leading-relaxed text-muted">RestorAI is an open source project by Ayush Singh Rana. It builds on the work of the researchers behind LaMa, SIGGRAPH17, GFPGAN, facexlib and Real-ESRGAN.</p>
+        <p className="mt-4 text-lg leading-relaxed text-muted">RestorAI is an open source project by Ayush Singh Rana. It builds on the work of the researchers behind Microsoft’s scratch detector, LaMa, SIGGRAPH17, GFPGAN, facexlib and Real-ESRGAN.</p>
         <a href={REPO} target="_blank" rel="noreferrer" className="btn mt-7 px-6 py-3">View the source code</a>
       </section>
       <Invite title="Have a photo in mind?" />

@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 const PAGES = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/about', 'About'], ['/help', 'Help']]
-const link = ({ isActive }) => `rounded-full px-4 py-2 text-sm font-bold transition ${isActive ? 'bg-accent-soft text-accent-dark' : 'text-muted hover:bg-white hover:text-ink'}`
+const link = ({ isActive }) => `rounded-full px-4 py-2 text-sm font-bold transition ${isActive ? 'bg-accent-soft text-accent-dark' : 'text-ink/80 hover:bg-white hover:text-ink'}`
 
 export default function Navbar() {
   const { pathname } = useLocation()

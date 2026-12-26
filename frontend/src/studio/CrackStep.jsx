@@ -108,7 +108,7 @@ export default function CrackStep({ job, onJob, onNext }) {
         <div className="card space-y-4 p-5">
           <div>
             <h2 className="text-lg font-extrabold">Check the cracks</h2>
-            <p className="mt-1 text-sm text-muted">Red areas will be repaired. Paint over any crack that was missed, and erase red from badges, writing or anything else that is not damage. No cracks at all? Choose Clear all.</p>
+            <p className="mt-1 text-sm text-muted">Red areas will be repaired. Paint over any crack that was missed, and erase red from whiskers, wires or anything else that is not damage. No cracks at all? Choose Clear all.</p>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" aria-pressed={tool === 'add'} className={`btn ${tool === 'add' ? 'btn-on' : ''}`} onClick={() => setTool('add')}><Brush size={16} aria-hidden="true" />Paint</button>
